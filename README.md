@@ -7,6 +7,7 @@
 **A modern, lightweight, and beautiful way to bridge calendars.**
 
 [![Made by YumStack Soft](https://img.shields.io/badge/Made%20by-YumStack%20Soft-FF6A3D?style=for-the-badge)](https://github.com/YumStackSoft)
+[![Repository](https://img.shields.io/badge/Repository-YumTime--JavaScript-7C3AED?style=for-the-badge&logo=github)](https://github.com/YumStackSoft/YumTime-JavaScript)
 [![JavaScript](https://img.shields.io/badge/JavaScript-Vanilla-F7DF1E?style=for-the-badge&logo=javascript&logoColor=000)](#)
 [![License: MIT](https://img.shields.io/badge/License-MIT-1F9D6A?style=for-the-badge)](LICENSE)
 [![Zero Dependencies](https://img.shields.io/badge/Dependencies-0-7C3AED?style=for-the-badge)](#)
@@ -19,7 +20,7 @@
 
 <br/>
 
-[✨ Live Demo](#-demo) • [📦 Installation](#-installation) • [🚀 Quick Start](#-quick-start) • [📚 API Reference](#-api-reference) • [🧩 Integration](#-integration-guide) • [🤝 Contributing](#-contributing)
+[✨ Live Demo](#-demo) • [📦 Installation](#-installation) • [🚀 Quick Start](#-quick-start) • [📚 API Reference](#-api-reference) • [🧩 Integration](#-integration-guide) • [🏠 Repository](https://github.com/YumStackSoft/YumTime-JavaScript) • [🤝 Contributing](#-contributing)
 
 </div>
 
@@ -28,6 +29,8 @@
 ## 🌟 Overview
 
 **YumTime JS** is a colorful, modern demo and integration project for the [YumTime](https://github.com/YumStackSoft/yumtime) library. It showcases how to convert dates and times between the **Gregorian calendar** and the **Ethiopian (Ge'ez) calendar** in JavaScript.
+
+📌 **Official repository:** [github.com/YumStackSoft/YumTime-JavaScript](https://github.com/YumStackSoft/YumTime-JavaScript)
 
 It includes:
 - 🎨 A **modern, responsive, colorful** landing/demo page
@@ -88,8 +91,8 @@ pnpm add yumtime
 ### Option 2 — Clone this demo project
 
 ```bash
-git clone https://github.com/YumStackSoft/YumTime-JavaScriptu.git
-cd YumTime-JavaScriptu
+git clone https://github.com/YumStackSoft/YumTime-JavaScript.git
+cd YumTime-JavaScript
 ```
 
 Then open `index.html` in your browser (no build step required).
@@ -301,7 +304,7 @@ try {
 ## 🗂️ Project Structure
 
 ```text
-YumTime-JavaScriptu/
+YumTime-JavaScript/
 ├── index.html      # Main demo page (modern, responsive, colorful UI)
 ├── style.css       # Styles (gradients, responsive layout, components)
 ├── app.js          # Demo logic + YumTime conversion functions
