@@ -68,6 +68,41 @@
     return isEthiopianLeapYear(year) ? 6 : 5;
   }
 
+  function assertInteger(value, name) {
+    if (!Number.isInteger(value)) {
+      throw new TypeError(name + ' must be an integer');
+    }
+  }
+
+  function validateGregorianDate(year, month, day) {
+    assertInteger(year, 'year');
+    assertInteger(month, 'month');
+    assertInteger(day, 'day');
+    if (month < 1 || month > 12) {
+      throw new RangeError('Invalid Gregorian month: ' + month);
+    }
+    const maxDay = daysInGregorianMonth(year, month);
+    if (day < 1 || day > maxDay) {
+      throw new RangeError('Invalid Gregorian day: ' + day + ' for ' + year + '-' + month);
+    }
+  }
+
+  function validateEthiopianDate(year, month, day) {
+    assertInteger(year, 'year');
+    assertInteger(month, 'month');
+    assertInteger(day, 'day');
+    if (year < 1) {
+      throw new RangeError('Invalid Ethiopian year: ' + year);
+    }
+    if (month < 1 || month > 13) {
+      throw new RangeError('Invalid Ethiopian month: ' + month);
+    }
+    const maxDay = daysInEthiopianMonth(year, month);
+    if (day < 1 || day > maxDay) {
+      throw new RangeError('Invalid Ethiopian day: ' + day + ' for ' + year + '-' + month);
+    }
+  }
+
   function jdnToEthiopian(jdn) {
     const n = jdn - ETHIOPIAN_EPOCH_OFFSET;
     let year = Math.floor((4 * n + 1463) / 1461);
@@ -92,15 +127,25 @@
   }
 
   function toEthiopian(year, month, day) {
+    validateGregorianDate(year, month, day);
     return jdnToEthiopian(gregorianToJdn(year, month, day));
   }
 
   function toGregorian(year, month, day) {
+    validateEthiopianDate(year, month, day);
     const jdn = ETHIOPIAN_EPOCH_OFFSET - 1 + 365 * (year - 1) + Math.floor(year / 4) + 30 * (month - 1) + day;
     return jdnToGregorian(jdn);
   }
 
   function toEthiopianTime(hour, minute) {
+    assertInteger(hour, 'hour');
+    assertInteger(minute, 'minute');
+    if (hour < 0 || hour > 23) {
+      throw new RangeError('Invalid hour: ' + hour);
+    }
+    if (minute < 0 || minute > 59) {
+      throw new RangeError('Invalid minute: ' + minute);
+    }
     const period = hour >= 6 && hour < 18 ? 'day' : 'night';
     let ethHour = ((hour - 6) % 12 + 12) % 12;
     if (ethHour === 0) ethHour = 12;
@@ -108,6 +153,17 @@
   }
 
   function toGregorianTime(hour, minute, period) {
+    assertInteger(hour, 'hour');
+    assertInteger(minute, 'minute');
+    if (hour < 1 || hour > 12) {
+      throw new RangeError('Invalid Ethiopian hour: ' + hour);
+    }
+    if (minute < 0 || minute > 59) {
+      throw new RangeError('Invalid minute: ' + minute);
+    }
+    if (period !== 'day' && period !== 'night') {
+      throw new RangeError('Invalid period: ' + String(period) + ". Expected 'day' or 'night'");
+    }
     const baseHour = hour % 12;
     let gregorianHour = period === 'day' ? baseHour + 6 : baseHour + 18;
     if (gregorianHour >= 24) gregorianHour -= 24;
