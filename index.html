@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="YumTime JS — A beautiful Ethiopian ↔ Gregorian date and time converter. Modern, lightweight, and easy to integrate." />
+  <title>YumTime JS — Ethiopian ↔ Gregorian Date & Time Converter</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%95%90%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Decorative background blobs -->
+  <div class="bg-blob blob-1"></div>
+  <div class="bg-blob blob-2"></div>
+  <div class="bg-blob blob-3"></div>
+
+  <!-- Navigation -->
+  <nav class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#">
+        <span class="brand-icon">🕐</span>
+        <span class="brand-name">YumTime <span class="brand-accent">JS</span></span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-links" id="navLinks">
+        <a href="#converter">Converter</a>
+        <a href="#integration">Integration</a>
+        <a href="#features">Features</a>
+        <a class="btn btn-sm btn-outline" href="https://github.com/YumStackSoft/YumTime-JavaScriptu" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.98 10.98 0 0 1 5.77 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.79.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+          GitHub
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero">
+    <div class="container hero-inner">
+      <div class="hero-text">
+        <p class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          Built by YumStack Soft
+        </p>
+        <h1>
+          Time, <span class="gradient-text">beautifully bridged.</span>
+        </h1>
+        <p class="hero-lead">
+          YumTime JS converts dates and times between the <strong>Gregorian</strong> and
+          <strong>Ethiopian (Ge'ez)</strong> calendars — with a simple, friendly API
+          and support for Amharic, English, Tigrinya &amp; Afaan Oromo.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#converter">Try the Converter</a>
+          <a class="btn btn-ghost" href="#integration">View Integration</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat">
+            <span class="stat-num">4</span>
+            <span class="stat-label">Languages</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">13</span>
+            <span class="stat-label">Ethiopian Months</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">0</span>
+            <span class="stat-label">Dependencies</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="today-card" id="todayCard">
+          <div class="today-card-top">
+            <span class="today-badge">
+              <span class="pulse"></span>
+              Today in Ethiopia
+            </span>
+            <span class="today-lang-pill" id="todayLangPill">Amharic</span>
+          </div>
+          <div class="today-date">
+            <div class="today-month" id="todayMonth">—</div>
+            <div class="today-day" id="todayDay">--</div>
+            <div class="today-year" id="todayYear">----</div>
+          </div>
+          <div class="today-divider"></div>
+          <div class="today-meta">
+            <div class="today-meta-item">
+              <span class="meta-label">Gregorian</span>
+              <span class="meta-value" id="todayGregorian">—</span>
+            </div>
+            <div class="today-meta-item">
+              <span class="meta-label">Ethiopian time</span>
+              <span class="meta-value" id="todayEthTime">—</span>
+            </div>
+          </div>
+          <div class="today-clock">
+            <span class="clock-icon">⏱</span>
+            <span id="liveClock">--:--:--</span>
+            <span class="clock-tz">local</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <a class="scroll-hint" href="#converter" aria-label="Scroll to converter">
+      <span>Scroll</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    </a>
+  </header>
+  <!-- Converter Section -->
+  <section class="section" id="converter">
+    <div class="container">
+      <div class="section-header">
+        <p class="eyebrow"><span class="eyebrow-dot"></span>Interactive Demo</p>
+        <h2>Convert <span class="gradient-text">any date or time</span></h2>
+        <p class="section-lead">Pick a date, choose a language, and see YumTime work in real time. All conversions run locally in your browser.</p>
+      </div>
+
+      <div class="lang-bar">
+        <span class="lang-bar-label">Display language:</span>
+        <div class="lang-pills" id="langPills">
+          <button class="pill active" data-lang="amharic">አማርኛ Amharic</button>
+          <button class="pill" data-lang="english">English</button>
+          <button class="pill" data-lang="tigrinya">ትግርኛ Tigrinya</button>
+          <button class="pill" data-lang="oromo">Afaan Oromo</button>
+        </div>
+      </div>
+
+      <div class="converter-grid">
+        <!-- Gregorian to Ethiopian -->
+        <div class="card converter-card">
+          <div class="card-header">
+            <div class="card-icon card-icon-sun">☀️</div>
+            <div>
+              <h3>Gregorian → Ethiopian</h3>
+              <p class="card-sub">Convert a Western calendar date</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <label class="field">
+              <span class="field-label">Gregorian date</span>
+              <input type="date" id="gregInput" class="input" />
+            </label>
+            <button class="btn btn-primary btn-block" id="btnToEth">
+              Convert to Ethiopian
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+            <div class="result" id="gregResult">
+              <div class="result-label">Ethiopian date</div>
+              <div class="result-value" id="gregResultValue">—</div>
+              <div class="result-meta" id="gregResultMeta"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ethiopian to Gregorian -->
+        <div class="card converter-card">
+          <div class="card-header">
+            <div class="card-icon card-icon-moon">🌙</div>
+            <div>
+              <h3>Ethiopian → Gregorian</h3>
+              <p class="card-sub">Convert an Ethiopian calendar date</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="field-row">
+              <label class="field">
+                <span class="field-label">Year</span>
+                <input type="number" id="ethYear" class="input" min="1" max="9999" value="2019" />
+              </label>
+              <label class="field">
+                <span class="field-label">Month</span>
+                <select id="ethMonth" class="input"></select>
+              </label>
+              <label class="field">
+                <span class="field-label">Day</span>
+                <input type="number" id="ethDay" class="input" min="1" max="30" value="1" />
+              </label>
+            </div>
+            <button class="btn btn-secondary btn-block" id="btnToGreg">
+              Convert to Gregorian
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+            <div class="result" id="ethResult">
+              <div class="result-label">Gregorian date</div>
+              <div class="result-value" id="ethResultValue">—</div>
+              <div class="result-meta" id="ethResultMeta"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Time Converter -->
+        <div class="card converter-card">
+          <div class="card-header">
+            <div class="card-icon card-icon-time">⏰</div>
+            <div>
+              <h3>Time Converter</h3>
+              <p class="card-sub">Gregorian 24h ↔ Ethiopian day/night</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="time-toggle">
+              <button class="time-toggle-btn active" id="timeModeG2E" data-mode="g2e">Gregorian → Ethiopian</button>
+              <button class="time-toggle-btn" id="timeModeE2G" data-mode="e2g">Ethiopian → Gregorian</button>
+            </div>
+
+            <div id="timeG2E">
+              <label class="field">
+                <span class="field-label">Gregorian time (24-hour)</span>
+                <input type="time" id="gregTimeInput" class="input" value="15:30" />
+              </label>
+            </div>
+
+            <div id="timeE2G" class="hidden">
+              <div class="field-row">
+                <label class="field">
+                  <span class="field-label">Hour (1-12)</span>
+                  <input type="number" id="ethHour" class="input" min="1" max="12" value="9" />
+                </label>
+                <label class="field">
+                  <span class="field-label">Minute</span>
+                  <input type="number" id="ethMinute" class="input" min="0" max="59" value="30" />
+                </label>
+                <label class="field">
+                  <span class="field-label">Period</span>
+                  <select id="ethPeriod" class="input">
+                    <option value="day">Day (ቀን)</option>
+                    <option value="night">Night (ማታ)</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+
+            <button class="btn btn-accent btn-block" id="btnConvertTime">
+              Convert Time
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+            <div class="result" id="timeResult">
+              <div class="result-label">Converted time</div>
+              <div class="result-value" id="timeResultValue">—</div>
+              <div class="result-meta" id="timeResultMeta"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="converter-note">
+        <span class="note-icon">💡</span>
+        <span><strong>Tip:</strong> Ethiopian time counts from sunrise. 6:00 AM Gregorian is 12:00 in the Ethiopian day, and 6:00 PM is 12:00 at night.</span>
+      </p>
+    </div>
+  </section>
+  <!-- Integration Section -->
+  <section class="section section-alt" id="integration">
+    <div class="container">
+      <div class="section-header">
+        <p class="eyebrow"><span class="eyebrow-dot"></span>Developer Friendly</p>
+        <h2>Integrate in <span class="gradient-text">minutes</span></h2>
+        <p class="section-lead">A tiny, dependency-free API that feels natural. Install from npm or drop the logic straight into your project.</p>
+      </div>
+
+      <div class="integration-layout">
+        <div class="code-panel card">
+          <div class="code-tabs">
+            <button class="code-tab active" data-tab="install">Install</button>
+            <button class="code-tab" data-tab="usage">Quick Start</button>
+            <button class="code-tab" data-tab="time">Time API</button>
+            <button class="code-tab" data-tab="format">Formatting</button>
+          </div>
+          <div class="code-block-wrap">
+            <button class="copy-btn" id="copyCodeBtn" aria-label="Copy code">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span id="copyBtnText">Copy</span>
+            </button>
+            <pre class="code-block"><code id="codeBlock"></code></pre>
+          </div>
+        </div>
+
+        <div class="api-cards">
+          <div class="api-mini-card">
+            <div class="api-mini-icon" style="background:#fff3e0;color:#e65100;">📅</div>
+            <div>
+              <h4>Date Conversion</h4>
+              <p><code>toEthiopian()</code> <code>toGregorian()</code> <code>today()</code></p>
+            </div>
+          </div>
+          <div class="api-mini-card">
+            <div class="api-mini-icon" style="background:#e8f5e9;color:#2e7d32;">⏱</div>
+            <div>
+              <h4>Time Conversion</h4>
+              <p><code>toEthiopianTime()</code> <code>toGregorianTime()</code></p>
+            </div>
+          </div>
+          <div class="api-mini-card">
+            <div class="api-mini-icon" style="background:#fce4ec;color:#c2185b;">🌍</div>
+            <div>
+              <h4>Formatting &amp; i18n</h4>
+              <p><code>formatEthiopian()</code> <code>getMonthName()</code></p>
+            </div>
+          </div>
+          <div class="api-mini-card">
+            <div class="api-mini-icon" style="background:#ede7f6;color:#5e35b1;">🧰</div>
+            <div>
+              <h4>Calendar Helpers</h4>
+              <p><code>isEthiopianLeapYear()</code> <code>daysInEthiopianMonth()</code></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section-header">
+        <p class="eyebrow"><span class="eyebrow-dot"></span>Why YumTime JS</p>
+        <h2>Built for <span class="gradient-text">real-world apps</span></h2>
+        <p class="section-lead">Everything you need to bring the Ethiopian calendar into your product — accurate, lightweight, and delightful.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🔄</div>
+          <h3>Two-way Conversion</h3>
+          <p>Convert Gregorian to Ethiopian and back with precise, validated results.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">⏰</div>
+          <h3>Ethiopian Time</h3>
+          <p>Native support for the Ethiopian 12-hour day/night clock with a 6-hour offset.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🗣️</div>
+          <h3>Multi-language</h3>
+          <p>Month names in Amharic, English, Tigrinya, and Afaan Oromo out of the box.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🪶</div>
+          <h3>Lightweight</h3>
+          <p>Zero dependencies and a tiny footprint — perfect for web, Node, and serverless.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">✅</div>
+          <h3>Validated Input</h3>
+          <p>Clear errors for invalid dates and times so bugs surface early.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📦</div>
+          <h3>Easy to Integrate</h3>
+          <p>Works with npm, modern bundlers, Node.js, and plain browser scripts.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA / Footer -->
+  <section class="cta-section">
+    <div class="container cta-inner">
+      <div>
+        <h2>Ready to add Ethiopian time to your app?</h2>
+        <p>Grab YumTime JS and ship a calendar experience your users will love.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn-primary btn-lg" href="https://github.com/YumStackSoft/YumTime-JavaScriptu" target="_blank" rel="noopener">
+          View on GitHub
+        </a>
+        <div class="install-pill">
+          <span class="install-pill-prompt">$</span>
+          <code>npm install yumtime</code>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-icon">🕐</span>
+        <div>
+          <div class="brand-name">YumTime <span class="brand-accent">JS</span></div>
+          <p class="footer-tagline">Bridging calendars, connecting cultures.</p>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/YumStackSoft/YumTime-JavaScriptu" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/YumStackSoft/yumtime" target="_blank" rel="noopener">YumTime Core</a>
+        <a href="#integration">API Docs</a>
+      </div>
+      <div class="footer-meta">
+        <p>Made with <span class="heart">♥</span> by <strong>YumStack Soft</strong></p>
+        <p class="footer-copy">© <span id="footerYear"></span> YumStack Soft. Open source under the MIT License.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
